@@ -1,0 +1,26 @@
+{
+  "name": "fridgedoor",
+  "private": true,
+  "description": "Open-source school platform for Ontario families, teachers and school offices: class posts, absences, payments and messaging in one place.",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @fridgedoor/api --filter @fridgedoor/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @fridgedoor/db generate",
+    "db:migrate": "pnpm --filter @fridgedoor/db migrate",
+    "db:seed": "pnpm --filter @fridgedoor/db seed",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

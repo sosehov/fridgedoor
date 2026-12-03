@@ -1,0 +1,76 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      appName: 'FridgeDoor',
+      viewAs: 'View as',
+      language: 'Français',
+      all: 'All',
+      filterByChild: 'Filter by child',
+      urgent: 'Urgent',
+      actionRequired: 'Action required',
+      comingUp: 'Coming up · next 14 days',
+      everythingElse: 'Everything else',
+      done: 'Done',
+      allCaughtUp: "You're all caught up",
+      markDone: 'Mark done',
+      undo: 'Undo',
+      pay: 'Pay',
+      payComingSoon: 'Payments are coming soon in the demo',
+      overdue: 'Overdue',
+      due: 'Due {{date}}',
+      mayVary: 'may vary',
+      type_action: 'Action required',
+      type_event: 'Event',
+      type_info: 'Info',
+      type_photos: 'Photos',
+      payment: 'Payment',
+      loading: 'Loading…',
+      error: 'Could not load. Is the API running?',
+      noChildren: 'No children are linked to this account.',
+      demoBanner: 'Demo: made-up school and families. No real data.',
+    },
+  },
+  fr: {
+    translation: {
+      appName: 'FridgeDoor',
+      viewAs: 'Voir en tant que',
+      language: 'English',
+      all: 'Tous',
+      filterByChild: 'Filtrer par enfant',
+      urgent: 'Urgent',
+      actionRequired: 'À faire',
+      comingUp: 'À venir · 14 prochains jours',
+      everythingElse: 'Tout le reste',
+      done: 'Terminé',
+      allCaughtUp: 'Vous êtes à jour',
+      markDone: 'Marquer comme fait',
+      undo: 'Annuler',
+      pay: 'Payer',
+      payComingSoon: 'Les paiements arrivent bientôt dans la démo',
+      overdue: 'En retard',
+      due: 'À remettre le {{date}}',
+      mayVary: 'peut varier',
+      type_action: 'À faire',
+      type_event: 'Événement',
+      type_info: 'Info',
+      type_photos: 'Photos',
+      payment: 'Paiement',
+      loading: 'Chargement…',
+      error: 'Chargement impossible. L’API est-elle démarrée?',
+      noChildren: 'Aucun enfant n’est associé à ce compte.',
+      demoBanner: 'Démo : école et familles fictives. Aucune donnée réelle.',
+    },
+  },
+};
+
+void i18n.use(initReactI18next).init({
+  resources,
+  lng: localStorage.getItem('lang') ?? (navigator.language.startsWith('fr') ? 'fr' : 'en'),
+  fallbackLng: 'en',
+  interpolation: { escapeValue: false },
+});
+
+export default i18n;
