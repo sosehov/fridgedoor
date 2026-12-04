@@ -1,8 +1,10 @@
 # Design documents
 
-The product and design documents are kept in the project's planning space and summarised here as they settle.
+| Document | What's in it |
+|---|---|
+| [decisions.md](decisions.md) | What's been decided and why, newest first |
+| [user-stories.md](user-stories.md) | What to build, with acceptance criteria and build order |
+| [data-model.md](data-model.md) | The things in the system and their fields (implemented in `packages/db/src/schema.ts`) |
+| [actors-actions-targets.md](actors-actions-targets.md) | Who does what: parents, teachers, office, admin, system |
 
-- **Decision (2026-12-03):** build a real, standalone, open-source platform (posts, absences, payments, messaging), launched first as a demo with made-up data, then piloted with a real school.
-- **Data model:** see `packages/db/src/schema.ts`. Each table matches the data model document.
-- **Actors:** parents, teachers, office staff, school admins, and the system (reminders, follow-ups). Students and board admins later.
-- **Home screen order:** Urgent → Action required → Coming up (14 days) → Everything else → Done. See `packages/shared/src/home-feed.ts`.
+When something changes, update the document in the same pull request as the code.
