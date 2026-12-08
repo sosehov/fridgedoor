@@ -191,6 +191,32 @@ Admins can view conversations for safety reasons (board policy), and users are t
 6. The office sees who has paid and who hasn't.
 7. Every step is one row in **activity**.
 
-## 6. Left for later
+## 6. Additions planned (2026-12-08, not yet in the schema)
+
+**Media on posts:** photos and videos already fit `attachment` (`content_type` tells them apart). Add `width`, `height` and, for videos, `duration_seconds` and a `poster_storage_key` (preview image), so the feed can lay them out before loading.
+
+**Event series** (US-24), e.g. spirit week:
+| Table | Key fields |
+|---|---|
+| **event_series** | school_id, created_by_user_id, title ("Spirit week"), starts_on, ends_on |
+| **post** (new field) | series_id (nullable). Each day is an `event` post in the series, with its own title ("Pyjama day") and date. |
+
+Parents see one row per series; the evening heads-up uses the next day's post.
+
+**Per-child actions on a school event** (US-25), e.g. interview day:
+| Table | Key fields |
+|---|---|
+| **post** (new field) | parent_event_post_id (nullable): an `action` post (e.g. "Book your interview by Wed", posted by each teacher to their class) that belongs to a school-wide `event` post. |
+
+For each child, the event shows the status of the linked action from their class: done (✓), open ("book by Wed"), or missing ("details coming from Mme Dubois"). Done status comes from `post_status`.
+
+**Notification preferences** (US-10, US-11): replace per-category delivery with:
+| Table | Key fields |
+|---|---|
+| **notification_setting** | user_id, evening_heads_up (boolean, asked during setup), heads_up_time (default 18:00), weekly_feed_summary (boolean, default off) |
+
+Safety notifications (closures, emergencies, unexplained absences) can't be turned off.
+
+## 7. Left for later
 
 Permission forms with e-signature, refunds, student accounts, report cards, SMS and phone-line absence reporting, importing classes and students from a board's student information system.

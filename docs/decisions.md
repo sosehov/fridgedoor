@@ -4,6 +4,24 @@ _Newest first. Each entry: what was decided, why, and what it means._
 
 ---
 
+## 2026-12-08 — Home screen: to-dos on top, class feed below; quiet notifications
+
+**Home layout** (wireframe "Option B · Feed first"):
+- A small **Needs you** card ("3 things need you · Next: …", expands in place), a compact vertical **Coming up** card (tomorrow first, next 3 entries, series folded into one row), then the **class feed**: every post in time order, like Classroom's stream.
+- **Why:** the first layout treated everything as a to-do list, pushing the daily photos and updates to the bottom. Parents (especially of kindergarten children) open the app mainly for the feed; deadlines still must never hide. Rejected: two tabs ("To do" | "Class feed"), because parents who only open the feed could ignore the to-do tab.
+- Rejected for Coming up: a sideways-scrolling strip, which hides entries and breaks down in busy weeks (e.g. spirit week).
+
+**Notifications: quiet by default.**
+- Always on: safety only (closures, emergencies, unexplained absence).
+- Optional, asked once during setup: **one** combined evening heads-up, only when something needs the parent tomorrow.
+- Never: a notification per post or photo.
+- **Why:** many parents dislike being pinged by school apps; too many notifications make people ignore them all.
+
+**Event series** (e.g. spirit week) and **per-child actions on school events** (e.g. interview day: booked / not booked per child).
+- **Why:** the story at the top of `user-stories.md`: a parent missed parent–teacher interviews because one teacher emailed the booking link and the other only posted it in the Classroom stream between photos.
+
+---
+
 ## 2026-12-03 — Tech stack for the first version
 
 - TypeScript monorepo (pnpm): React + Vite PWA, NestJS API, PostgreSQL.

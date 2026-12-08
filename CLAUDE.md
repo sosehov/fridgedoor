@@ -50,13 +50,17 @@ CI (`.github/workflows/ci.yml`) runs typecheck, test and build on every push and
 - Database changes: edit `schema.ts`, run `pnpm db:generate`, commit the migration. Update `docs/data-model.md` if the model changes.
 - When a decision changes, add it to `docs/decisions.md`.
 
+## Why this exists (read this first)
+
+A parent with two children at one school missed parent–teacher interviews: one teacher emailed the booking link, the other only posted it in the Classroom stream between photos. Every design choice should make that impossible: one place for all posts, typed posts, actions shown in **Needs you** per child, and a quiet heads-up. Full story at the top of `docs/user-stories.md`.
+
 ## Current state and next steps
 
-Done: project skeleton, full schema, demo seed, parent home screen (sections, mark done/undo, fees per child, child filter, EN/FR, demo "view as").
+Done: project skeleton, full schema, demo seed, first parent home screen (sections, mark done/undo, fees per child, child filter, EN/FR, demo "view as").
 
-Next, in order (see `docs/user-stories.md`):
-1. Teacher creates a typed post (US-04): date required for actions and events; posts to one or more classes.
-2. Evening-before reminders (US-10).
-3. Payments with Stripe test mode, receipts, office paid/unpaid report.
-4. Absence reports, teacher attendance, office follow-up list (US-16 to US-18).
-5. Parent–teacher messaging (US-13).
+Next, in order (see `docs/user-stories.md` and `docs/decisions.md`, 2026-12-08):
+1. **New home layout (US-07):** Urgent banner → **Needs you** card (collapsed summary, expands in place) → **Coming up** card (tomorrow first, next 3, "Show N more") → **Class feed** (all posts newest first, action posts marked, child filter). Add feed demo data: a kindergarten child and class (e.g. Mila, JK, Mme Dubois) with photo, video and update posts. Add media fields to `attachment` (see `docs/data-model.md` §6). Use placeholder images, never real photos of children.
+2. **Teacher creates a typed post (US-04)**, including the "Make it Action required?" nudge.
+3. **Evening heads-up (US-10/US-11):** quiet by default, one combined message, safety alerts always on.
+4. **Interview day / per-child actions (US-25)** and **event series (US-24)**.
+5. Payments (US-20 to US-22), absences and attendance (US-16 to US-19), messaging (US-13).
