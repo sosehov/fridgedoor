@@ -30,7 +30,7 @@ Parent/guardian, Teacher, Office staff, School admin, and the System (reminders,
 
 ```bash
 pnpm install
-pnpm dev          # web on :5173, API on :3000 (in-memory demo DB)
+pnpm dev          # web on :5173, API on :3000 (in-memory demo DB, DEMO_MODE=true)
 pnpm typecheck
 pnpm test
 pnpm build

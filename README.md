@@ -37,12 +37,14 @@ pnpm dev
 
 With no database configured, the API starts an **in-memory database filled with demo data**, so nothing else is needed.
 
+`pnpm dev` also turns on **demo mode** (`DEMO_MODE=true`), which lets you switch between demo users without a password. Demo mode is **off unless `DEMO_MODE` is exactly `true`**, so `pnpm start` and any server refuse demo users unless you set it on purpose. Never turn it on with real data.
+
 ### With a real database (optional)
 
 ```bash
 docker compose up -d        # PostgreSQL, Redis, Mailpit
 cp .env.example .env
-export $(cat .env | xargs)
+export $(grep -v '^#' .env | xargs)   # skips comment lines
 pnpm db:migrate
 pnpm db:seed
 pnpm dev
