@@ -11,6 +11,7 @@ Read before larger changes:
 - `docs/user-stories.md`: what to build, with acceptance criteria and the build order.
 - `docs/data-model.md`: the things in the system and their fields.
 - `docs/actors-actions-targets.md`: who does what (parents, teachers, office, admin, system).
+- `docs/security-and-privacy.md`: the rules about data and money that must always hold, and what must be done before a real pilot.
 
 ## Users (actors)
 
@@ -49,6 +50,8 @@ CI (`.github/workflows/ci.yml`) runs typecheck, test and build on every push and
 - **Money in cents** (integers). Dates stored with time zone; the school's zone is `America/Toronto`.
 - Database changes: edit `schema.ts`, run `pnpm db:generate`, commit the migration. Update `docs/data-model.md` if the model changes.
 - When a decision changes, add it to `docs/decisions.md`.
+- **If a change touches permissions, payments or personal data,** update `docs/security-and-privacy.md` in the same pull request, with the test that proves each rule.
+- Known gaps go in **GitHub issues** (labels `before-pilot`, `cleanup`), not only in a chat. Check open `before-pilot` issues before starting anything pilot-related.
 
 ## Why this exists (read this first)
 
