@@ -9,10 +9,10 @@ Today, Ontario families juggle several tools: Google Classroom for class posts, 
 
 ## What works today
 
-- **Parent home screen:** "Action required" (overdue first), "Coming up" (next 14 days), "Everything else", "Done".
+- **Parent home screen:** an urgent banner above two tabs. **To do** (where the app always opens): everything that needs the parent, overdue first, then "Coming up" (next 14 days, tomorrow highlighted). **Class feed**: class updates, photos and video previews, with a count of new posts.
 - **Mark done / undo** for action posts.
-- **Fees per child** (e.g. Popcorn Fridays, $18.00), hidden once paid.
-- **Filter by child**; **English and French**.
+- **Fees per child** (e.g. Popcorn Fridays, $18.00): **Pay** (simulated in demo mode, with a receipt) and, for optional fees, **Skip** with Undo.
+- **Filter the feed by child**; **English and French**.
 - **Demo mode:** switch between demo users (parents, teachers, office).
 
 ## Planned next

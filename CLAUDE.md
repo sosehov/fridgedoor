@@ -2,7 +2,7 @@
 
 ## What this is
 
-An open-source school platform for Ontario: **class posts, absences, payments and parent–teacher messaging in one place**, replacing the mix of Google Classroom, SchoolMessenger (SafeArrival), SchoolCash Online and email. The core idea: **the most important things first**. Every post has a type (Action required, Event, Info, Photos), and the parent home screen is ordered Urgent → Action required → Coming up (14 days) → Everything else → Done.
+An open-source school platform for Ontario: **class posts, absences, payments and parent–teacher messaging in one place**, replacing the mix of Google Classroom, SchoolMessenger (SafeArrival), SchoolCash Online and email. The core idea: **the most important things first**. Every post has a type (Action required, Event, Info, Photos), and the parent home screen has an Urgent banner above two tabs: **To do** (Needs you, then Coming up: 14 days), where the app always opens, and **Class feed** (Info and Photos posts, newest first). Each item appears in one place only.
 
 It's real software, run with **made-up demo data** until a real school pilots it. Never add real people's data, real schools' private details, or real payment credentials.
 
@@ -56,11 +56,10 @@ A parent with two children at one school missed parent–teacher interviews: one
 
 ## Current state and next steps
 
-Done: project skeleton, full schema, demo seed, first parent home screen (sections, mark done/undo, fees per child, child filter, EN/FR, demo "view as").
+Done: project skeleton, full schema, demo seed, parent home screen (US-07: urgent banner, To do tab with Needs you and Coming up, Class feed tab with child filter, "N new" and placeholder media; mark done/undo, fees per child with Skip for optional fees and simulated Pay in demo mode, EN/FR, demo "view as"). Photos and videos are placeholder drawings in `apps/web/public/demo`; never use real photos of children.
 
 Next, in order (see `docs/user-stories.md` and `docs/decisions.md`, 2026-12-08):
-1. **New home layout (US-07):** Urgent banner → **Needs you** card (collapsed summary, expands in place) → **Coming up** card (tomorrow first, next 3, "Show N more") → **Class feed** (all posts newest first, action posts marked, child filter). Add feed demo data: a kindergarten child and class (e.g. Mila, JK, Mme Dubois) with photo, video and update posts. Add media fields to `attachment` (see `docs/data-model.md` §6). Use placeholder images, never real photos of children.
-2. **Teacher creates a typed post (US-04)**, including the "Make it Action required?" nudge.
-3. **Evening heads-up (US-10/US-11):** quiet by default, one combined message, safety alerts always on.
-4. **Interview day / per-child actions (US-25)** and **event series (US-24)**.
-5. Payments (US-20 to US-22), absences and attendance (US-16 to US-19), messaging (US-13).
+1. **Teacher creates a typed post (US-04)**, including the "Make it Action required?" nudge.
+2. **Evening heads-up (US-10/US-11):** quiet by default, one combined message, safety alerts always on.
+3. **Interview day / per-child actions (US-25)** and **event series (US-24)**.
+4. Payments (US-20 to US-22), absences and attendance (US-16 to US-19), messaging (US-13).

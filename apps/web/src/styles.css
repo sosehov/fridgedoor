@@ -24,29 +24,90 @@ button, select { font: inherit; }
 .view-as { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 .view-as select { min-height: 40px; border-radius: 8px; border: 1px solid #c9c9c3; padding: 0 8px; background: #fff; }
 .pills { display: flex; gap: 8px; flex-wrap: wrap; }
-.pill { min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #c9c9c3; background: #fff; font-weight: 600; cursor: pointer; }
+.pill { min-height: 44px; padding: 0 16px; border-radius: 20px; border: 1px solid #c9c9c3; background: #fff; font-weight: 600; cursor: pointer; }
 .pill[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-.sections { padding: 16px 20px; display: flex; flex-direction: column; gap: 24px; }
-.section { display: flex; flex-direction: column; gap: 10px; }
-.section h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.section.urgent h2 { color: var(--urgent); }
-.section.action h2 { color: var(--action); }
-.section.event h2 { color: var(--accent); }
-.notice, .caught-up { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.sections { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+.notice { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
 
+/* Two tabs under the urgent banner. Sticky, so the other tab is always one tap away. */
+.tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 4px; background: var(--bg); padding: 4px 0; border-bottom: 1px solid var(--line); }
+.tabs [role='tab'] { flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+.tabs [role='tab'][aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }
+.badge { font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: #ededea; color: #3d3d39; }
+.badge.soon { background: var(--urgent); color: #fff; }
+.badge.new { background: #e8eefc; color: var(--accent); }
+.tab-panel { display: flex; flex-direction: column; gap: 16px; }
+/* display: flex above would otherwise show the hidden tab too. */
+[hidden] { display: none !important; }
+.tag-new { background: #e8eefc; color: var(--accent); }
+.row { flex-wrap: wrap; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.btn-primary, .btn.btn-big { background: var(--ink); color: #fff; }
+.btn.btn-primary:disabled { background: #6b6b66; }
+.pay-form { flex-basis: 100%; display: flex; flex-direction: column; gap: 10px; background: var(--bg); border-radius: 10px; padding: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.field select { min-height: 44px; border-radius: 8px; border: 1px solid #8f8f88; padding: 0 8px; background: #fff; }
+.demo-note { font-size: 13px; color: var(--muted); }
+.pay-failed { font-size: 14px; font-weight: 600; color: var(--urgent); }
+.receipt { display: flex; flex-direction: column; gap: 4px; background: #e6f4ea; color: #14532d; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.receipt ul { padding-left: 0; }
+.receipt .link-btn { align-self: flex-start; padding: 0; }
+.undo-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--muted); }
+.caught-up { display: flex; flex-direction: column; gap: 12px; }
+.btn-big { min-height: 52px; font-size: 16px; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.panel h3 { font-size: 15px; }
+.panel-head, .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.panel .btn { flex-shrink: 0; }
+.row { padding: 10px 0; border-top: 1px solid var(--line); }
+.row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.summary { font-size: 15px; }
+.panel.urgent { border: 2px solid var(--urgent); background: #fdf0f0; }
+.panel.urgent h2 { color: var(--urgent); }
+.panel.urgent .row:first-child { border-top: none; padding-top: 0; }
+.needs-you { border-color: #f1c9a8; }
+.needs-you h2 { color: var(--action); }
+/* No gap for the empty message area. Not display:none, so screen readers keep watching it. */
+.needs-you [role='status']:empty { margin-top: -8px; }
+.just-done { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; background: #e6f4ea; color: #14532d; border-radius: 8px; padding: 0 12px; }
+.coming-up h2 { color: var(--accent); }
+.coming-up .link-btn { align-self: flex-start; padding: 0; margin: -8px 0; }
+.event { display: flex; gap: 12px; align-items: baseline; padding: 6px 8px; border-radius: 8px; }
+.event-day { flex: 0 0 96px; font-size: 14px; font-weight: 600; }
+.event.tomorrow { background: #e8eefc; }
+.event.tomorrow .event-day { color: var(--accent); font-weight: 700; }
+
+.feed { display: flex; flex-direction: column; gap: 12px; }
+/* The tab already says "Class feed": keep the heading for screen readers only. */
+.feed > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-.card h3 { margin: 0; font-size: 16px; }
-.card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.card h3 { font-size: 16px; }
+.meta { font-size: 13px; color: var(--muted); }
+.card .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.body { font-size: 15px; line-height: 1.45; white-space: pre-line; }
 .tag { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #ededea; color: #3d3d39; }
-.type-action .tag, .type-fee .tag { background: var(--action-bg); color: var(--action); }
-.type-action, .type-fee { border-color: #f1c9a8; }
+.type-action .tag { background: var(--action-bg); color: var(--action); }
+.type-action { border-color: #f1c9a8; }
 .type-event .tag { background: #e8eefc; color: var(--accent); }
 .type-photos .tag { background: #e1f2ef; color: #0b5e57; }
-.section.urgent .card { border-color: var(--urgent); }
+.card .tag-urgent { background: var(--urgent); color: #fff; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.date { font-size: 14px; font-weight: 600; color: #3d3d39; }
-.date.overdue { color: var(--urgent); }
+.when { font-size: 14px; font-weight: 600; color: #3d3d39; }
+.when::first-letter { text-transform: uppercase; }
+.card-foot .when { display: block; }
+.when.overdue { color: var(--urgent); }
 .btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; font-weight: 600; cursor: pointer; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .is-done h3 { text-decoration: line-through; color: var(--muted); }
+
+.media { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; }
+.media.single { grid-template-columns: minmax(0, 480px); }
+.media img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--line); }
+.video { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.video figcaption { font-size: 13px; color: var(--muted); }
+.file { font-size: 14px; }

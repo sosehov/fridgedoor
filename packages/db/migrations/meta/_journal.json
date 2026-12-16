@@ -8,6 +8,20 @@
       "when": 1796327827454,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797020845353,
+      "tag": "0001_attachment_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797273365023,
+      "tag": "0002_fee_required_and_skip",
+      "breakpoints": true
     }
   ]
 }
