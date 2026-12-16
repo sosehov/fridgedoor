@@ -11,7 +11,7 @@ What failed, and what this platform must do instead:
 | What failed | What we do |
 |---|---|
 | Two teachers, two channels, same school | **One place for every teacher's posts.** No need to know each teacher's habits. |
-| The one thing to act on looked like every photo post | **Typed posts.** A booking link is *Action required* with a deadline, shown in the **Needs you** card, not only in the feed (US-04, US-07). |
+| The one thing to act on looked like every photo post | **Typed posts.** A booking link is *Action required* with a deadline, shown in **To do**, never between photos in the feed (US-04, US-07). |
 | Teachers can mislabel | **A nudge:** a post with a link and words like "book", "sign up", "register", "form" or "pay" marked *Info* asks "Make it Action required?" (US-04). |
 | Nothing connected the school event to each child | **Per-child status on school events:** "Interviews Fri · Ava: booked ✓ · Mila: not booked yet" (US-25). |
 | No heads-up before booking closed | **One quiet evening heads-up** when something is due tomorrow (US-10). |
@@ -74,26 +74,32 @@ What failed, and what this platform must do instead:
 
 ## Epic C — Home screen and calendar
 
-### US-07 🔜 Home screen: to-dos on top, class feed below — Must
-_Revised 2026-12-08 (wireframe "Option B · Feed first"). The first version (sections in a list, ✅ built) is replaced by this layout._
+### US-07 ✅ Home screen: two tabs, "To do" and "Class feed" — Must
+_Built 2026-12-14, except what other stories bring: Book and per-child status (US-25), event series (US-24), Calendar link (US-09), Message teacher (US-13), Pay (US-21), video playback (file storage)._
 
-**As a** parent, **I want** to see at a glance what needs me, and then browse the class feed like a timeline, **so that** I never miss a deadline but can still enjoy the daily photos and updates.
+_Revised 2026-12-14 (wireframe "Option A · Two tabs"), replacing the single-screen "Option B · Feed first" built on 2026-12-11. See `decisions.md`, 2026-12-08._
 
-From top to bottom:
-1. **Urgent** banner, only if any (closure, emergency, unexplained absence).
-2. **Needs you** card: "3 things need you · Next: Popcorn Fridays, due tomorrow". Tap **Show all** to open the list in place, each with its button (**Pay**, **Mark done**, **Book**). **Hide** folds it. When empty: "You're all caught up" (one line).
-3. **Coming up** card, vertical:
-   - **Tomorrow** highlighted first.
-   - Only the next **3** entries; **Show N more** opens the rest in place; **Calendar** link to the full calendar.
-   - **Event series** (e.g. spirit week) take one row: "Dec 14–18 · Spirit week · 5 theme days"; tap **Themes** to see each day (US-24).
-   - School events with per-child actions show each child's status (US-25).
-4. **Class feed:** every post, newest first: updates, photos, videos, and action posts too (marked "Action required" with their due date), so the feed is the complete timeline. Filter by child. Each post: teacher, child and class, time, text, media, "Message teacher".
+**As a** parent, **I want** to see first what needs me, and have the class feed one tap away, **so that** I never miss a deadline but can still enjoy the daily photos and updates.
 
-- The **Needs you** and **Coming up** cards never grow beyond a few lines, so the feed keeps most of the screen.
+1. **Urgent** banner, above both tabs and never hidden, only if any (closure, emergency, unexplained absence).
+2. Two tabs. The app **always opens on To do**, whichever tab was open last.
+3. **To do** tab:
+   - **Needs you:** the full list, overdue first, each item with its buttons: **Mark done** (action posts), **Book** (US-25), **Pay** and, for optional fees, **Skip** (US-21). After Mark done or Skip, "Marked done: … · Undo" / "Skipped: … · Undo".
+   - **Done** and **Skipped**, folded, each item with **Undo**.
+   - When there's nothing to do: "You're all caught up" and a big button **See the class feed (N new)**.
+   - **Coming up**, vertical:
+     - **Tomorrow** highlighted.
+     - Only the next **3** entries; **Show N more** opens the rest in place; **Calendar** link to the full calendar.
+     - **Event series** (e.g. spirit week) take one row: "Dec 14–18 · Spirit week · 5 theme days"; tap **Themes** to see each day (US-24).
+     - School events with per-child actions show each child's status (US-25).
+   - The tab shows a **count badge** of what needs the parent, **red with "!"** when something is due today or tomorrow (or overdue).
+4. **Class feed** tab: **Info and Photos posts only** (videos included), newest first. Action posts and fees are in To do, events in Coming up, so **each item appears in exactly one place**; urgent items are only in the banner. Events further ahead or already past are left to the calendar (US-09). Filter by child (only the feed: the To do tab always shows every child). Each post: teacher, child and class, time, text, media, "Message teacher".
+   - The tab shows **N new**: posts the parent hasn't seen since they last opened the feed. Opening it marks them seen (on every device); they keep a "New" label until the parent leaves.
+
 - Each item always shows which child it's for.
 
 ### US-08 ✅ Parent marks an action as done — Must
-- **Mark done** moves the item to Done and stops its reminders; **Undo** brings it back.
+- **Mark done** moves the item from Needs you to the **Done** list and stops its reminders; **Undo** (right away, or later from Done) brings it back. Fees have no Mark done: they're paid or, if optional, skipped (US-21).
 - Done status is per guardian for now (see open question 3).
 
 ### US-09 Calendar view and subscribing — Must
@@ -187,9 +193,10 @@ _Principle (decided 2026-12-08): **quiet by default.** Many parents dislike scho
 ### US-20 Office creates something to pay for — Must
 **As** office staff, **I want to** create a fee item, **so that** families can pay online.
 - Title, description, price, due date, category (food, trip, donation, supplies, other).
+- **Required or optional** (e.g. a class trip is required; popcorn or a donation is optional). New items are required unless the office says otherwise.
 - Optional choices (e.g. "Flavour: Butter / Cheddar"), with optional price changes per choice.
 - Choose who it's for: the whole school, a grade, a class, or specific students.
-- Save as draft or open it. When opened, parents of those students see it under Action required, once per child.
+- Save as draft or open it. When opened, parents of those students see it in **Needs you**, once per child.
 - "Price may vary" can be shown when choices change the price.
 
 ### US-21 Parent pays — Must
@@ -197,12 +204,16 @@ _Principle (decided 2026-12-08): **quiet by default.** Many parents dislike scho
 - From the home screen, **Pay** opens the item: choose options for each child, add to the cart.
 - The cart shows each line (item, child, options, amount) and the total.
 - Checkout with a card (Stripe; **test mode** in the demo). Only the card brand and last 4 digits are stored.
-- **Given** payment succeeds **Then** I see a receipt (number, items, children, options, amounts, date) and get it by email; the items leave Action required; their reminders stop.
+- **Given** payment succeeds **Then** I see a receipt (number, items, children, options, amounts, date) and get it by email; the items leave Needs you; their reminders stop.
 - **Given** payment fails **Then** I see why, and nothing is marked paid.
 - I can see past receipts.
+- **No double charges.** **Given** Pay is pressed twice at once (two taps, two tabs, or two guardians) **Then** the child is charged only once: the server must refuse a second payment for the same fee and child (e.g. a unique constraint on paid lines plus a Stripe idempotency key), and the second attempt shows "Already paid". The demo doesn't guard against this yet.
+- **Skip:** **Given** a fee is optional **Then** each child's entry has **Skip**. Skipping moves it to the **Skipped** list (for that child only; shared by the child's guardians, like a payment), stops its reminders, and is recorded in the activity log. **Undo** brings it back. **Given** a fee is required **Then** there's no Skip. Paying for a skipped fee un-skips it.
+- Only guardians allowed to pay for a child (`guardian_link.can_pay`) can pay or skip for them.
+- ✅ _Built 2026-12-14 in demo mode:_ **Pay** opens the item's choices in place (e.g. Flavour) with the total, then **simulates a successful payment**: no card, no money; the order and payment are recorded (processor `demo`, receipt number `DEMO-…`), the fee leaves Needs you, and a simple receipt is shown. One item for one child at a time. Still to do: cart, Stripe test mode, emailed and past receipts. Skip is built.
 
 ### US-22 Office sees who has paid — Must
-- For each fee item: who has paid (child, class, options, amount, date) and who hasn't; totals.
+- For each fee item: who has paid (child, class, options, amount, date), who skipped it (optional items), and who hasn't done either; totals.
 - Export to a spreadsheet (CSV).
 - Office can mark a child as paid by cash or cheque, with a note (recorded in the activity log).
 
@@ -232,7 +243,7 @@ _Principle (decided 2026-12-08): **quiet by default.** Many parents dislike scho
 ## Build order
 
 1. ✅ Skeleton, schema, demo data, parent home screen (first version), mark done.
-2. 🔜 US-07 new home layout (Needs you card, Coming up card, class feed) with feed demo data: photos, videos, kindergarten class.
+2. ✅ US-07 new home layout (Needs you card, Coming up card, class feed) with feed demo data: photos, videos, kindergarten class.
 3. 🔜 US-04 teacher posts, including the "Make it Action required?" nudge.
 4. 🔜 US-10 evening heads-up (quiet by default) and US-11 settings.
 5. US-25 per-child actions on school events; US-24 event series.

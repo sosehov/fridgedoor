@@ -4,11 +4,31 @@ _Newest first. Each entry: what was decided, why, and what it means._
 
 ---
 
-## 2026-12-08 — Home screen: to-dos on top, class feed below; quiet notifications
+## 2026-12-14 — Each item in one place; optional fees can be skipped; demo payments
 
-**Home layout** (wireframe "Option B · Feed first"):
-- A small **Needs you** card ("3 things need you · Next: …", expands in place), a compact vertical **Coming up** card (tomorrow first, next 3 entries, series folded into one row), then the **class feed**: every post in time order, like Classroom's stream.
-- **Why:** the first layout treated everything as a to-do list, pushing the daily photos and updates to the bottom. Parents (especially of kindergarten children) open the app mainly for the feed; deadlines still must never hide. Rejected: two tabs ("To do" | "Class feed"), because parents who only open the feed could ignore the to-do tab.
+- **Each item appears in exactly one place:** action posts and fees in **To do**, events in **Coming up**, Info and Photos posts in the **class feed**, urgent items in the banner. Done actions and skipped fees go to folded **Done** and **Skipped** lists in To do, with Undo. **Why:** an action that also shows in the feed looks like just another post there, and seeing it twice blurs what still needs doing. This replaces "action posts and events appear twice" (2026-12-11).
+  - Consequence: a booking link posted as *Info* would only be in the feed, the original failure. The "Make it Action required?" nudge (US-04) is what prevents that, so it comes next.
+  - Events further ahead or already past are not on the home screen; the calendar (US-09) will show them.
+- **Fees are required or optional** (`fee_item.required`, default required). Optional ones (Popcorn Fridays, Gift of Giving) can be **skipped** per child, undoably, recorded in the activity log and kept in `fee_skip` so the office can later see who skipped (US-22). Required ones (a class trip) can't. Fees never have "Mark done": they're paid or skipped. A skip is per child and shared by the child's guardians, like a payment.
+- **Demo payments:** in demo mode, Pay simulates a successful payment (processor `demo`, receipt `DEMO-…`, no card details at all). Outside demo mode the endpoint doesn't exist. Stripe test mode replaces it in US-21.
+
+## 2026-12-11 — Home screen details
+
+- **The child filter changes only the class feed.** The To do tab always shows every child. **Why:** a filter left on one child must never hide another child's deadline.
+- ~~Action posts and events appear twice: in the To do tab and in the feed.~~ Replaced on 2026-12-14: each item appears in one place.
+- **"Today" and "tomorrow" follow the school's time zone** (`America/Toronto`), not the server's or the phone's.
+- **Photos and videos have a description** (`attachment.alt_text`) for screen readers. Teachers will need a way to write it in US-04.
+- Links and buttons for features that don't exist yet (Calendar, Message teacher, Book) are left out until they do.
+
+## 2026-12-08 — Home screen: two tabs, "To do" first; quiet notifications
+
+**Home layout** (wireframe "Option A · Two tabs", chosen 2026-12-14):
+- The **urgent banner** sits above both tabs and is never hidden.
+- **To do** tab: the full **Needs you** list, then a compact vertical **Coming up** list (tomorrow highlighted, next 3 entries, series folded into one row). Its badge counts what needs the parent and turns red (with "!") when something is due by tomorrow.
+- **Class feed** tab: updates and photos in time order, like Classroom's stream, with the child filter (actions and events live in To do since 2026-12-14). Its label shows how many posts are new since the parent last opened it.
+- **To do is always the tab the app opens on**, so actions and coming-up dates can't be missed. The feed is one tap away, and when nothing needs the parent, To do says so and offers **See the class feed (N new)**.
+- **Why:** parents (especially of kindergarten children) open the app mainly for the feed, but deadlines must never hide. Opening on To do every time puts deadlines first without burying the feed; the "N new" count and the caught-up button keep the feed one tap away.
+- History: on 2026-12-08 we first chose a single screen ("Option B · Feed first": a small Needs you card and a Coming up card above the feed), worried that parents who only open the feed would ignore a To do tab. It was built on 2026-12-11 and replaced on 2026-12-14: opening on To do every time answers that worry, and gives the full list room instead of folding it into a summary.
 - Rejected for Coming up: a sideways-scrolling strip, which hides entries and breaks down in busy weeks (e.g. spirit week).
 
 **Notifications: quiet by default.**

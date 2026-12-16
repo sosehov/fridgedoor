@@ -197,6 +197,14 @@ export const attachments = pgTable('attachment', {
   contentType: text('content_type').notNull(),
   size: integer('size').notNull(),
   storageKey: text('storage_key').notNull(),
+  /** Describes the photo or video for people who can't see it. */
+  altText: text('alt_text'),
+  /** Size in pixels, so the feed can reserve space before loading. */
+  width: integer('width'),
+  height: integer('height'),
+  /** Videos only: length, and the preview image shown before playing. */
+  durationSeconds: integer('duration_seconds'),
+  posterStorageKey: text('poster_storage_key'),
   consentChecked: boolean('consent_checked').notNull().default(false),
   ...timestamps,
 });
@@ -263,6 +271,8 @@ export const feeItems = pgTable('fee_item', {
   description: text('description'),
   priceCents: integer('price_cents').notNull(),
   priceMayVary: boolean('price_may_vary').notNull().default(false),
+  /** Optional fees (e.g. popcorn, donations) can be skipped by parents; required ones (e.g. a class trip) can't. */
+  required: boolean('required').notNull().default(true),
   dueAt: ts('due_at'),
   availableFrom: ts('available_from'),
   maxPerStudent: integer('max_per_student').notNull().default(1),
@@ -291,6 +301,19 @@ export const feeAssignments = pgTable('fee_assignment', {
   studentId: uuid('student_id').references(() => students.id),
   ...timestamps,
 });
+
+/** A parent chose not to buy an optional fee item for one child. Shared by the child's guardians, like a payment. */
+export const feeSkips = pgTable(
+  'fee_skip',
+  {
+    id: id(),
+    feeItemId: uuid('fee_item_id').notNull().references(() => feeItems.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id').notNull().references(() => students.id),
+    skippedByUserId: uuid('skipped_by_user_id').notNull().references(() => users.id),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('fee_skip_unique').on(t.feeItemId, t.studentId)],
+);
 
 export const orders = pgTable('order', {
   id: id(),

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#fbf6ea"/>
+  <g transform="translate(180 230) rotate(-12)" fill="#e4572e" stroke="#e4572e" stroke-width="26" stroke-linecap="round"><circle r="42" stroke="none"/><path d="M-28-20-40-85M-9-30-12-105M11-30 16-102M29-18 44-80M34 12 78-18"/></g>
+  <g transform="translate(410 200) rotate(6)" fill="#2e86ab" stroke="#2e86ab" stroke-width="26" stroke-linecap="round"><circle r="42" stroke="none"/><path d="M-28-20-40-85M-9-30-12-105M11-30 16-102M29-18 44-80M34 12 78-18"/></g>
+  <g transform="translate(630 250) rotate(15)" fill="#f2b134" stroke="#f2b134" stroke-width="26" stroke-linecap="round"><circle r="42" stroke="none"/><path d="M-28-20-40-85M-9-30-12-105M11-30 16-102M29-18 44-80M34 12 78-18"/></g>
+  <g transform="translate(290 460) rotate(10)" fill="#7b4fa3" stroke="#7b4fa3" stroke-width="26" stroke-linecap="round"><circle r="42" stroke="none"/><path d="M-28-20-40-85M-9-30-12-105M11-30 16-102M29-18 44-80M34 12 78-18"/></g>
+  <g transform="translate(540 470) rotate(-8)" fill="#4c9f70" stroke="#4c9f70" stroke-width="26" stroke-linecap="round"><circle r="42" stroke="none"/><path d="M-28-20-40-85M-9-30-12-105M11-30 16-102M29-18 44-80M34 12 78-18"/></g>
+</svg>

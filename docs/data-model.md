@@ -127,7 +127,7 @@ erDiagram
 |---|---|
 | **post** | school_id, author_user_id, type (`action`, `event`, `info`, `photos`), title, body, **due_at** (required for `action`), **starts_at / ends_at** (required for `event`), all_day, pinned, urgent (office only: closures, emergencies), status (`draft`, `scheduled`, `published`, `archived`; enum `post_state`), publish_at, published_at, fee_item_id (optional) |
 | **post_audience** | post_id, class_id **or** whole_school |
-| **attachment** | owner_type (`post`, `message`), owner_id, filename, content_type, size, storage_key, consent_checked |
+| **attachment** | owner_type (`post`, `message`), owner_id, filename, content_type, size, storage_key, **alt_text** (describes a photo or video for screen readers), width, height, duration_seconds and poster_storage_key (videos), consent_checked |
 | **post_status** | post_id, user_id (guardian), student_id, seen_at, done_at |
 
 Changing a date on a post updates calendars and reminders, and sends one "date changed" notification.
@@ -144,14 +144,15 @@ Each morning after the cut-off, absent attendance entries with no matching repor
 ### Payments
 | Table | Key fields |
 |---|---|
-| **fee_item** | school_year_id, created_by_user_id, title, description, price_cents, price_may_vary, due_at, available_from, max_per_student, category (`food`, `trip`, `donation`, `supplies`, `other`), status (`draft`, `open`, `closed`) |
+| **fee_item** | school_year_id, created_by_user_id, title, description, price_cents, price_may_vary, **required** (default true; only optional items can be skipped), due_at, available_from, max_per_student, category (`food`, `trip`, `donation`, `supplies`, `other`), status (`draft`, `open`, `closed`) |
 | **fee_option** | fee_item_id, name ("Flavour"), choices (json: `[{"label":"Butter","priceChangeCents":0}]`), required |
 | **fee_assignment** | fee_item_id, then **one of:** class_id, grade, whole_school, student_id |
+| **fee_skip** | fee_item_id, student_id (unique together), skipped_by_user_id: a guardian chose not to buy an optional item for this child. Deleted on Undo or when paid. |
 | **order** | user_id (guardian), status (`cart`, `pending`, `paid`, `failed`, `refunded`), total_cents, receipt_number |
 | **order_line** | order_id, fee_item_id, student_id, chosen_options (json), amount_cents |
-| **payment** | order_id, processor (`stripe`), processor_reference, amount_cents, status, paid_at, card_brand, card_last4 (never the full card number or address) |
+| **payment** | order_id, processor (`stripe`; `demo` for demo-mode payments, which have no card), processor_reference, amount_cents, status, paid_at, card_brand, card_last4 (never the full card number or address) |
 
-"What does this family owe?" = open fee items assigned to their children, minus order lines already paid.
+"What does this family owe?" = open fee items assigned to their children, minus order lines already paid, minus optional items skipped.
 
 ### Messaging
 | Table | Key fields |
@@ -177,23 +178,22 @@ Admins can view conversations for safety reasons (board policy), and users are t
 ## 4. Where the parent home screen comes from
 
 - **Urgent:** `urgent` posts and open **absence follow-ups** for their children.
-- **Action required:** published `action` posts for their children's classes or school, not marked done by this guardian, plus **fee items** assigned to their children and not yet paid (one card per child). Sorted by due date.
-- **Coming up:** `event` posts in the next 14 days.
-- **Everything else:** `info` and `photos` posts, newest first.
+- **Needs you:** published `action` posts for their children's classes or school, not marked done by this guardian, plus **fee items** assigned to their children, not yet paid and not skipped (one entry per child). Sorted by due date, overdue first.
+- **Done / Skipped** (folded, under Needs you): action posts this guardian marked done; optional fee items skipped for their children (`fee_skip`).
+- **Coming up:** `event` posts from today to 14 days ahead, counted in the school's time zone.
+- **Class feed:** published `info` and `photos` posts for their children's classes or school, newest first. Each item appears in one place only: actions and fees in To do, events in Coming up, urgent items in the banner. **New** posts are those without `post_status.seen_at` for this guardian; opening the feed sets it.
 
 ## 5. Walkthrough: Popcorn Fridays
 
 1. **Office staff** creates a **fee item** "Popcorn Fridays 2026/2027", $18.00, with a **fee option** "Flavour: Butter / Cheddar" and a **fee assignment** to the whole school.
-2. Each **parent** sees "Popcorn Fridays · $18.00 · due Fri" under Action required, once per child, and gets a reminder the evening before.
+2. Each **parent** sees "Popcorn Fridays · $18.00 · due Fri" in **Needs you**, once per child, with **Pay** and (as it's optional) **Skip**, and gets a reminder the evening before.
 3. The parent picks "Butter" for one child; the **order line** records student and options.
-4. They pay (test mode). The **payment** succeeds, the order is `paid`, and a receipt is shown and emailed.
-5. The item disappears from Action required; its reminders are cancelled.
-6. The office sees who has paid and who hasn't.
+4. They pay (demo mode today: simulated, processor `demo`; Stripe test mode later). The **payment** succeeds, the order is `paid`, and a receipt is shown and emailed.
+5. The item disappears from Needs you; its reminders are cancelled. (Or the parent skips it for that child: a **fee_skip** row, undoable.)
+6. The office sees who has paid, who skipped, and who hasn't done either.
 7. Every step is one row in **activity**.
 
 ## 6. Additions planned (2026-12-08, not yet in the schema)
-
-**Media on posts:** photos and videos already fit `attachment` (`content_type` tells them apart). Add `width`, `height` and, for videos, `duration_seconds` and a `poster_storage_key` (preview image), so the feed can lay them out before loading.
 
 **Event series** (US-24), e.g. spirit week:
 | Table | Key fields |
