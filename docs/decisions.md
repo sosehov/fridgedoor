@@ -4,6 +4,14 @@ _Newest first. Each entry: what was decided, why, and what it means._
 
 ---
 
+## 2026-12-16 — Demo mode is off unless turned on
+
+- **Decided:** demo mode (act as any user without a password, pretend payments) is on only when `DEMO_MODE=true` exactly. Missing, empty or anything else means off. `pnpm dev` turns it on.
+- **Why:** before, it was on unless set to `false`, so a forgotten setting on a real server would have let anyone act as any parent. A safety setting should fail closed.
+- **Means:** `pnpm start` and deployed servers refuse demo users unless `DEMO_MODE=true` is set on purpose. Never set it with real data. (Issue #2; `docs/security-and-privacy.md` §1.)
+
+---
+
 ## 2026-12-14 — Each item in one place; optional fees can be skipped; demo payments
 
 - **Each item appears in exactly one place:** action posts and fees in **To do**, events in **Coming up**, Info and Photos posts in the **class feed**, urgent items in the banner. Done actions and skipped fees go to folded **Done** and **Skipped** lists in To do, with Undo. **Why:** an action that also shows in the feed looks like just another post there, and seeing it twice blurs what still needs doing. This replaces "action posts and events appear twice" (2026-12-11).

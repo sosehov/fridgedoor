@@ -14,6 +14,7 @@ Status marks: ✅ in place and tested · 🟡 in place, not tested · ❌ not ye
 | An unexplained-absence alert reaches only that child's family. | Follow-ups are looked up by the parent's children. | ✅ | "shows an unexplained absence as urgent, only to that child's family" |
 | A parent can't change anything on a post they can't see (mark done, mark seen). | The server checks the post is visible to them first; otherwise "not found" or ignored. | ✅ | "refuses to mark done a post the parent cannot see", "ignores posts the parent cannot see" |
 | Requests must say who is making them. | Demo mode: the `X-Demo-User` header; without it the request is refused. Real sign-in replaces this (see ❌ below). | ✅ | "rejects requests without a demo user" |
+| Demo mode is off unless `DEMO_MODE=true` (exactly). Off, the `X-Demo-User` header is refused, and demo users and pretend payments answer "not found". Only `pnpm dev` turns it on. | `configFromEnv()` in `apps/api/src/config.ts`; `apps/api/src/dev.ts` for `pnpm dev`. | ✅ | `apps/api/src/demo-mode.test.ts` |
 
 ## 2. Money
 
@@ -41,7 +42,7 @@ Status marks: ✅ in place and tested · 🟡 in place, not tested · ❌ not ye
 
 These are tracked as GitHub issues with the label **before-pilot**. Tick them here when closed.
 
-- [ ] **Demo mode off unless explicitly turned on.** Today `DEMO_MODE` is on unless set to `false` (`apps/api/src/main.ts`). Flip it: on only when `DEMO_MODE=true`, which `pnpm dev` sets. Otherwise a forgotten setting lets anyone act as any user and use pretend payments. Add a test that the API refuses demo users when the variable is missing.
+- [x] **Demo mode off unless explicitly turned on.** ~~Today `DEMO_MODE` is on unless set to `false`.~~ Done (#2): on only when `DEMO_MODE=true`, which `pnpm dev` sets. Otherwise a forgotten setting would let anyone act as any user and use pretend payments. Tested in `apps/api/src/demo-mode.test.ts`.
 - [ ] **Real sign-in** (US-01, US-02) replaces the `X-Demo-User` header.
 - [ ] **No double charges** (US-21): a database rule against two paid lines for the same fee and child, plus Stripe's idempotency key; the second attempt shows "Already paid".
 - [ ] **Hosting in Canada**, encryption at rest, backups, retention and deletion settings (MFIPPA).
