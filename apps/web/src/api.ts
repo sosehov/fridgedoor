@@ -1,4 +1,16 @@
-import type { FeeInfo, HomeFeed, Receipt } from '@fridgedoor/shared';
+import type { FeeInfo, HomeFeed, PostInput, Receipt, TeacherClass, TeacherPost } from '@fridgedoor/shared';
+
+/** What the post form sends. */
+export interface SavePost extends PostInput {
+  publish: boolean;
+  nudgeDeclined: boolean;
+}
+
+const json = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
 
 export interface DemoUser {
   id: string;
@@ -28,6 +40,12 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ options }),
     }),
+  teacherClasses: (userId: string) => call<TeacherClass[]>('/api/teacher/classes', userId),
+  teacherPosts: (userId: string) => call<TeacherPost[]>('/api/teacher/posts', userId),
+  savePost: (userId: string, post: SavePost, id?: string) =>
+    id
+      ? call<TeacherPost>(`/api/teacher/posts/${id}`, userId, json('PUT', post))
+      : call<TeacherPost>('/api/teacher/posts', userId, json('POST', post)),
   markSeen: (userId: string, postIds: string[]) =>
     call<void>('/api/posts/seen', userId, {
       method: 'PUT',

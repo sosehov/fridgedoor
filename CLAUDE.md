@@ -59,10 +59,10 @@ A parent with two children at one school missed parent–teacher interviews: one
 
 ## Current state and next steps
 
-Done: project skeleton, full schema, demo seed, parent home screen (US-07: urgent banner, To do tab with Needs you and Coming up, Class feed tab with child filter, "N new" and placeholder media; mark done/undo, fees per child with Skip for optional fees and simulated Pay in demo mode, EN/FR, demo "view as"). Photos and videos are placeholder drawings in `apps/web/public/demo`; never use real photos of children.
+Done: project skeleton, full schema, demo seed, parent home screen (US-07: urgent banner, To do tab with Needs you and Coming up, Class feed tab with child filter, "N new" and placeholder media; mark done/undo, fees per child with Skip for optional fees and simulated Pay in demo mode, EN/FR, demo "view as"). Teacher posts (US-04): typed posts to their own classes, date required for actions and events, drafts, the "Make it Action required?" nudge, clickable links for parents. Photos and videos are placeholder drawings in `apps/web/public/demo`; never use real photos of children.
 
 Next, in order (see `docs/user-stories.md` and `docs/decisions.md`, 2026-12-08):
-1. **Teacher creates a typed post (US-04)**, including the "Make it Action required?" nudge.
+1. **Shared Mark done and "X of Y families done" on My posts** (US-08, US-04 last part): done counts for every guardian of the child (decided 2026-12-17), record "seen" for To do items, count families.
 2. **Evening heads-up (US-10/US-11):** quiet by default, one combined message, safety alerts always on.
 3. **Interview day / per-child actions (US-25)** and **event series (US-24)**.
 4. Payments (US-20 to US-22), absences and attendance (US-16 to US-19), messaging (US-13).

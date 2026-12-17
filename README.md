@@ -12,12 +12,14 @@ Today, Ontario families juggle several tools: Google Classroom for class posts, 
 - **Parent home screen:** an urgent banner above two tabs. **To do** (where the app always opens): everything that needs the parent, overdue first, then "Coming up" (next 14 days, tomorrow highlighted). **Class feed**: class updates, photos and video previews, with a count of new posts.
 - **Mark done / undo** for action posts.
 - **Fees per child** (e.g. Popcorn Fridays, $18.00): **Pay** (simulated in demo mode, with a receipt) and, for optional fees, **Skip** with Undo.
+- **Teachers post** to their own classes: Action required (with a due date), Event, Info or Photos, as a draft or published right away. A post that looks like it asks parents to do something, but is marked Info, asks "Make it Action required?".
+- **Web links** in posts are clickable for parents.
 - **Filter the feed by child**; **English and French**.
 - **Demo mode:** switch between demo users (parents, teachers, office).
 
 ## Planned next
 
-1. Teachers create posts (with a required date for actions and events).
+1. Mark done counts for both parents of a child, and teachers see how many families have done or seen each action post.
 2. Reminders the evening before (email and push).
 3. Payments (Stripe test mode) with receipts.
 4. Absence reporting, teacher attendance, and the office follow-up list.

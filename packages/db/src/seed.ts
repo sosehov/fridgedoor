@@ -216,7 +216,7 @@ export async function seedDemo(db: Db, now: Date = new Date()): Promise<DemoIds>
       post: {
         schoolId, authorUserId: dubois!.id, type: 'action', status: 'published',
         title: 'Book your interview',
-        body: 'Choose a time for our parent–teacher interview. Booking closes soon.',
+        body: 'Choose a time for our parent–teacher interview: https://example.com/interviews/jk-room-2. Booking closes soon.',
         dueAt: at(now, 3, 23, 59), publishedAt: published(4),
       },
       classIds: [kindergarten!.id],

@@ -315,3 +315,16 @@ describe('in French', () => {
     expect(region('À venir').getByRole('button', { name: 'Afficher 2 autres' })).toBeTruthy();
   });
 });
+
+describe('links in posts', () => {
+  it('shows the message of an action, with its booking link clickable, in Needs you', () => {
+    render(
+      <Harness
+        initial={[post('Book your interview', { type: 'action', date: '2026-12-04T23:59:00-05:00', body: 'Choose a time: https://example.com/interviews' })]}
+      />,
+    );
+    const link = region('Needs you').getByRole('link', { name: /https:\/\/example\.com\/interviews/ });
+    expect(link.getAttribute('href')).toBe('https://example.com/interviews');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+});

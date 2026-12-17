@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { filterByChild, type ChildRef, type FeedItem } from '@fridgedoor/shared';
 import { useFormat } from './format';
+import { LinkedText } from '../LinkedText';
 import { PostMedia } from './PostMedia';
 
 /** Updates and photos (videos included), newest first. The child filter changes only this list, so it can never hide a deadline. */
@@ -50,7 +51,7 @@ function Post({ item, isNew, now }: { item: FeedItem; isNew: boolean; now: Date 
         </span>
       </p>
       <h3>{item.title}</h3>
-      {item.body && <p className="body">{item.body}</p>}
+      {item.body && <LinkedText text={item.body} />}
       <PostMedia media={item.media} />
     </article>
   );

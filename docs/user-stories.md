@@ -44,6 +44,7 @@ What failed, and what this platform must do instead:
 - **Given** I'm staff **When** I sign in **Then** I have the right role (teacher, office, school admin).
 - **Given** an account outside the board's domain **Then** no staff access.
 - _First slice: simple email login. Board sign-in (Keycloak) later._
+- **Staff who are also parents** (a teacher whose child goes to the school) need a way to switch between the teacher screen and the parent screen, e.g. a "Teacher / Parent" switch in the header. _Today a user with both roles sees only the parent screen._
 
 ### US-03 ✅ Parent with several children — Should
 - One combined home screen, each item labelled with the child's name; filter to one child with one tap; children at different schools in one account.
@@ -52,7 +53,7 @@ What failed, and what this platform must do instead:
 
 ## Epic B — Posts
 
-### US-04 ⭐🔜 Teacher creates a typed post — Must
+### US-04 ⭐✅ Teacher creates a typed post — Must
 **As a** teacher, **I want to** choose a type for each post, **so that** parents can tell what's important at a glance.
 - **When** I create a post **Then** I must choose: **Action required**, **Event**, **Info** or **Photos**.
 - **Given** the type is Action required or Event **When** I publish without a date **Then** publishing is blocked and the date field is highlighted.
@@ -62,6 +63,11 @@ What failed, and what this platform must do instead:
 - **Given** I publish **Then** parents in those classes see it immediately.
 - I can save a draft; drafts are never shown to parents.
 - **Nudge:** **Given** I choose *Info* or *Photos* **and** the post contains a link or words like "book", "sign up", "register", "form", "permission", "pay" or "due" **When** I publish **Then** I'm asked "Looks like parents need to do something. Make it Action required?" with *Yes, add a date* / *No, publish as is*. (English and French keywords.)
+- **Links:** web links in the message (`http://` or `https://` only) are clickable for parents wherever the post shows (Needs you, Coming up, Class feed, Urgent banner). They open in a new tab with `rel="noopener noreferrer"`. Post text is never treated as HTML. Links with a user name before the host (`https://school.ca@other.example`) aren't linked, because they disguise where they go.
+- ✅ _Built 2026-12-16:_ type (required, no default), title, message, one or more of my classes (ticked already if I have only one), due date for actions (due by 11:59 p.m. school time), date plus time or "All day" for events, **Publish** and **Save draft**, the nudge (English and French words, a link also counts; words are matched whole, so "Facebook" or "uniform" don't trigger it), and **My posts** (drafts with Edit and Publish; published posts). Teachers use it through the demo "View as". Rules are checked on the server too (see `docs/security-and-privacy.md` §1). The activity log records `drafted`, `edited` and `published`, and whether the nudge was declined. Still to do: attachments and photo consent (needs file storage), editing published posts (US-06), pinning (US-05), scheduled publishing.
+- 🔜 **Next: "X of Y families done" on My posts.** For each published Action required post: how many families of the post's classes have marked it done, and how many have seen it. Comes in the next PR, together with shared Mark done (US-08). Left out of the first version because:
+  - **"Seen" isn't recorded for action posts yet.** It's recorded only when the Class feed is open, and action posts aren't in the feed. It needs recording when To do shows the post, without adding an activity row each time (issue #3).
+  - **What counts as one family.** "Done" is stored per guardian, so two guardians of one child (or of siblings in the class) must count once. A family is the guardians linked through shared children; it's done when any one of them marks it done (Mark done counts for every guardian of the child, decided 2026-12-17, US-08). Only guardians who may receive information about a child in the post's classes count.
 
 ### US-05 Teacher pins a post — Should
 - Up to 3 pinned posts per class, shown at the top of the class until unpinned.
@@ -100,7 +106,7 @@ _Revised 2026-12-14 (wireframe "Option A · Two tabs"), replacing the single-scr
 
 ### US-08 ✅ Parent marks an action as done — Must
 - **Mark done** moves the item from Needs you to the **Done** list and stops its reminders; **Undo** (right away, or later from Done) brings it back. Fees have no Mark done: they're paid or, if optional, skipped (US-21).
-- Done status is per guardian for now (see open question 3).
+- **Decided 2026-12-17: Mark done counts for every guardian of the child**, like Skip and Pay. When one parent marks it done, it's done for the other too, and Undo undoes it for both. The activity log records who did it. _Today it's still per guardian; it's built in the next PR, together with "X of Y families done" (US-04)._
 
 ### US-09 Calendar view and subscribing — Must
 - One calendar: school events, class events, due dates, by child; month and list views.
@@ -234,7 +240,7 @@ _Principle (decided 2026-12-08): **quiet by default.** Many parents dislike scho
 
 1. **Attendance:** do teachers take attendance in a board system? For the demo and pilot we take it ourselves (US-19).
 2. **Invitations:** what contact data can a school share for invitations, and with what consent?
-3. **Shared "done":** should marking done apply to both guardians, or each separately?
+3. ✅ **Shared "done":** decided 2026-12-17: marking done applies to every guardian of the child, like Skip and Pay (US-08). Built in the next PR.
 4. **Custody restrictions:** how does the school record guardians who mustn't receive information?
 5. **Urgent messages:** should parents have an "urgent" option that goes to the office?
 6. **Students:** accounts in the MVP, or parents and staff first?
@@ -244,7 +250,7 @@ _Principle (decided 2026-12-08): **quiet by default.** Many parents dislike scho
 
 1. ✅ Skeleton, schema, demo data, parent home screen (first version), mark done.
 2. ✅ US-07 new home layout (Needs you card, Coming up card, class feed) with feed demo data: photos, videos, kindergarten class.
-3. 🔜 US-04 teacher posts, including the "Make it Action required?" nudge.
+3. ✅ US-04 teacher posts, including the "Make it Action required?" nudge and clickable links. Next: shared Mark done (US-08) and "X of Y families done" on My posts.
 4. 🔜 US-10 evening heads-up (quiet by default) and US-11 settings.
 5. US-25 per-child actions on school events; US-24 event series.
 6. US-20 to US-22 payments.
