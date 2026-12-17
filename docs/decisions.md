@@ -4,6 +4,25 @@ _Newest first. Each entry: what was decided, why, and what it means._
 
 ---
 
+## 2026-12-17 — Mark done counts for every guardian of the child
+
+- **Decided:** when one guardian marks an action done, it's done for every guardian of that child, like Skip and Pay. Undo undoes it for all of them. The activity log records which guardian did it. This answers open question 3 in `docs/user-stories.md`.
+- **Why:** an action is about the child (book the interview, sign the form), not about one parent. If it stays in the other parent's To do, they may do it twice, or learn to ignore the list. It also makes "X of Y families done" (US-04) count a family once.
+- **Means:** built in the next PR, together with "X of Y families done", using the family definition in US-04 (guardians linked through shared children; only guardians who may receive information count). Until then, done is per guardian.
+
+---
+
+## 2026-12-16 — Teacher posts: the nudge asks rather than misses; links are clickable
+
+- **The nudge errs on the side of asking.** An Info or Photos post with a link, or with a whole word like "book", "sign up", "form", "pay", "due" (or French "réservez", "inscription", "formulaire", "payer", "date limite"…) asks "Make it Action required?". A needless question costs one tap; a missed booking is what this app exists to prevent. Whole words only, so "Facebook" and "uniform" don't trigger it. Each time a teacher answers "No", it's recorded, so we can tune the words with real use.
+- **Action due dates are a day, not a time:** due by 11:59 p.m. school time. Events have a time or are all day.
+- **Drafts may be unfinished** (no date, no class), but always have a type and title. Publishing needs everything.
+- **Teachers can't edit published posts yet.** Changing a date must tell parents and move reminders (US-06), so it comes with that story.
+- **Links:** `http(s)` links in post text are clickable for parents, open in a new tab, and the text is never treated as HTML. Post messages now show in Needs you and Coming up too (Coming up folds them under "Details"), so a booking link in an action post is one tap away. Before, only the title showed there.
+- **"X of Y families done" waits for the next PR:** "seen" isn't recorded for action posts yet, and a family must be defined (guardians linked through their children). See US-04 and the 2026-12-17 entry.
+
+---
+
 ## 2026-12-16 — Demo mode is off unless turned on
 
 - **Decided:** demo mode (act as any user without a password, pretend payments) is on only when `DEMO_MODE=true` exactly. Missing, empty or anything else means off. `pnpm dev` turns it on.

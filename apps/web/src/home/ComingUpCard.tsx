@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { daysUntil, previewComingUp, type FeedItem } from '@fridgedoor/shared';
 import { useFormat } from './format';
+import { LinkedText } from '../LinkedText';
 
 export function ComingUpCard({ items, now }: { items: FeedItem[]; now: Date }) {
   const { t } = useTranslation();
@@ -20,6 +21,12 @@ export function ComingUpCard({ items, now }: { items: FeedItem[]; now: Date }) {
             <div className="row-text">
               <h3>{item.title}</h3>
               <p className="meta">{[!item.allDay && f.time(item.date!), f.names(item)].filter(Boolean).join(' · ')}</p>
+              {item.body && (
+                <details className="event-details">
+                  <summary>{t('details')}</summary>
+                  <LinkedText text={item.body} />
+                </details>
+              )}
             </div>
           </li>
         ))}

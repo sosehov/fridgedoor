@@ -5,6 +5,7 @@ import type { HomeActions } from './actions';
 import { useFormat } from './format';
 import { MarkDoneButton } from './ItemButton';
 import { PayForm } from './PayForm';
+import { LinkedText } from '../LinkedText';
 
 type Last = { id: string; what: 'done' | 'skipped' } | { receipt: Receipt };
 
@@ -95,6 +96,7 @@ export function NeedsYouList(props: {
               <div className="row-text">
                 <h3>{f.title(item)}</h3>
                 <p className="meta">{[f.names(item), f.source(item)].join(' · ')}</p>
+                {item.body && <LinkedText text={item.body} className="body row-body" />}
                 <p className={isOverdue(item, now) ? 'when overdue' : 'when'}>
                   {[f.dueDetail(item), f.amount(item), item.fee?.required && t('required')].filter(Boolean).join(' · ')}
                 </p>

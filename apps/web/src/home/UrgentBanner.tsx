@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { LinkedText } from '../LinkedText';
 import type { FeedItem } from '@fridgedoor/shared';
 import { useFormat } from './format';
 import type { HomeActions } from './actions';
@@ -16,7 +17,7 @@ export function UrgentBanner({ items, now, actions }: { items: FeedItem[]; now: 
           <li key={item.id} className="row">
             <div className="row-text">
               <h3>{f.title(item)}</h3>
-              {item.body && <p className="body">{item.body}</p>}
+              {item.body && <LinkedText text={item.body} />}
               <p className="meta">{[f.names(item), f.source(item)].filter(Boolean).join(' · ')}</p>
               {item.date && <p className="when">{item.type === 'event' ? f.eventTime(item) : f.dueDetail(item)}</p>}
             </div>

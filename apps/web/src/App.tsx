@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { FeedItem, HomeFeed } from '@fridgedoor/shared';
+import type { FeedItem, HomeFeed, TeacherClass, TeacherPost } from '@fridgedoor/shared';
 import type { HomeActions } from './home/actions';
-import { api, type DemoUser } from './api';
+import { api, type DemoUser, type SavePost } from './api';
 import { HomeScreen } from './home/HomeScreen';
+import { TeacherScreen } from './teacher/TeacherScreen';
 
 export function App() {
   const { t, i18n } = useTranslation();
   const [users, setUsers] = useState<DemoUser[]>([]);
   const [userId, setUserId] = useState<string | null>(localStorage.getItem('demoUser'));
   const [home, setHome] = useState<HomeFeed | null>(null);
+  const [teaching, setTeaching] = useState<{ classes: TeacherClass[]; posts: TeacherPost[] } | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -24,9 +26,22 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Teachers get the teacher screen; parents (and a teacher who is also a parent) the home screen.
+  const user = users.find((u) => u.id === userId);
+  const isTeacher = !!user && user.roles.includes('teacher') && !user.roles.includes('parent');
+
   const load = useCallback(() => {
-    if (!userId) return;
+    if (!userId || !user) return;
     localStorage.setItem('demoUser', userId);
+    if (isTeacher) {
+      Promise.all([api.teacherClasses(userId), api.teacherPosts(userId)])
+        .then(([classes, posts]) => {
+          setTeaching({ classes, posts });
+          setError(false);
+        })
+        .catch(() => setError(true));
+      return;
+    }
     api
       .home(userId)
       .then((f) => {
@@ -34,7 +49,7 @@ export function App() {
         setError(false);
       })
       .catch(() => setError(true));
-  }, [userId]);
+  }, [userId, user, isTeacher]);
   useEffect(load, [load]);
 
   // An app left open overnight would still say "tomorrow": refresh when the parent comes back to it.
@@ -71,6 +86,13 @@ export function App() {
     },
   };
 
+  /** Saves a post, then reloads My posts. Errors go back to the form. */
+  const savePost = async (post: SavePost, id?: string) => {
+    const saved = await api.savePost(userId!, post, id);
+    load();
+    return saved;
+  };
+
   const markSeen = (postIds: string[]) => {
     if (userId) api.markSeen(userId, postIds).catch(() => setError(true));
   };
@@ -89,6 +111,7 @@ export function App() {
           {t('viewAs')}
           <select value={userId ?? ''} onChange={(e) => {
               setHome(null);
+              setTeaching(null);
               setUserId(e.target.value);
             }}>
             {users.map((u) => (
@@ -102,9 +125,10 @@ export function App() {
 
       <main className="sections">
         {error && <p className="notice" role="alert">{t('error')}</p>}
-        {!home && !error && <p className="notice">{t('loading')}</p>}
-        {home && home.children.length === 0 && <p className="notice">{t('noChildren')}</p>}
-        {home && home.children.length > 0 && <HomeScreen key={userId} home={home} actions={actions} onFeedSeen={markSeen} />}
+        {!home && !teaching && !error && <p className="notice">{t('loading')}</p>}
+        {isTeacher && teaching && <TeacherScreen key={userId} classes={teaching.classes} posts={teaching.posts} onSave={savePost} />}
+        {!isTeacher && home && home.children.length === 0 && <p className="notice">{t('noChildren')}</p>}
+        {!isTeacher && home && home.children.length > 0 && <HomeScreen key={userId} home={home} actions={actions} onFeedSeen={markSeen} />}
       </main>
     </div>
   );

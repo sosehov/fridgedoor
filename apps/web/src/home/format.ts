@@ -32,6 +32,7 @@ export function useFormat(now: Date) {
   const money = (cents: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'CAD' }).format(cents / 100);
 
   return {
+    date,
     time,
     day,
     /** When something was posted, e.g. "Yesterday, 2:15 p.m." */
